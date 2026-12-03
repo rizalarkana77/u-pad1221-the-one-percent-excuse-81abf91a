@@ -28,6 +28,7 @@ const checks: Array<[string, boolean]> = [
   ["no leading or trailing whitespace", onDisk === onDisk.trim()],
   ["single line", !onDisk.includes("\n") && !onDisk.includes("\r")],
   ["on subject (mentions 1%)", /1%/.test(onDisk)],
+  ["ends with a period", onDisk.endsWith(".")],
   ["matches the entry line exactly", onDisk === excuseLine],
 ];
 for (const [rule, ok] of checks) {
